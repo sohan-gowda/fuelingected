@@ -71,10 +71,11 @@ function copyDirectory(relativePath) {
 function writeBuildStamp() {
     const stamp = {
         app: "JeevanBandh AI",
-        buildTarget: "firebase-hosting-pwa",
+        buildTarget: "firebase-hosting-and-github-pages-pwa",
         builtAt: new Date().toISOString()
     };
     fs.writeFileSync(path.join(outDir, "build-info.json"), `${JSON.stringify(stamp, null, 2)}\n`);
+    fs.writeFileSync(path.join(outDir, ".nojekyll"), "");
 }
 
 cleanOutput();

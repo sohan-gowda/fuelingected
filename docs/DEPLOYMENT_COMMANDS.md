@@ -37,6 +37,12 @@ Live URL:
 https://jeevanband-ai.web.app
 ```
 
+GitHub Pages URL after pushing to `sohan-gowda/JeevanBandh-AI`:
+
+```text
+https://sohan-gowda.github.io/JeevanBandh-AI/
+```
+
 ## 4. GitHub Actions Firebase secret
 
 Create a Firebase service account JSON:

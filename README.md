@@ -12,11 +12,19 @@ Primary Firebase Hosting URL:
 https://jeevanband-ai.web.app
 ```
 
+GitHub Pages URL:
+
+```text
+https://sohan-gowda.github.io/JeevanBandh-AI/
+```
+
 Portals:
 
 ```text
 https://jeevanband-ai.web.app/doctor/
 https://jeevanband-ai.web.app/patient/
+https://sohan-gowda.github.io/JeevanBandh-AI/doctor/
+https://sohan-gowda.github.io/JeevanBandh-AI/patient/
 ```
 
 ## Features
