@@ -1,0 +1,95 @@
+{
+    "name": "jeevanbandh-ai",
+    "version": "1.0.0",
+    "description": "Firebase-connected installable healthcare monitoring desktop app and PWA.",
+    "private": true,
+    "main": "electron/main.js",
+    "author": {
+        "name": "JeevanBandh AI"
+    },
+    "scripts": {
+        "local": "powershell -ExecutionPolicy Bypass -File scripts/local-server.ps1 -Port 5500",
+        "dev": "electron . --dev",
+        "desktop": "electron .",
+        "verify": "node scripts/verify-build.js",
+        "build:web": "node scripts/build-web.js",
+        "build": "npm run verify && npm run build:web",
+        "dist": "electron-builder",
+        "dist:win": "electron-builder --win nsis",
+        "pack:win": "electron-builder --win dir",
+        "serve": "firebase emulators:start --only hosting,firestore",
+        "deploy": "firebase deploy",
+        "deploy:hosting": "firebase deploy --only hosting",
+        "deploy:firestore": "firebase deploy --only firestore:rules,firestore:indexes"
+    },
+    "build": {
+        "appId": "com.jeevanbandh.ai",
+        "productName": "JeevanBandh AI",
+        "copyright": "Copyright © 2026 JeevanBandh AI",
+        "directories": {
+            "output": "release",
+            "buildResources": "build"
+        },
+        "files": [
+            "index.html",
+            "style.css",
+            "patients.js",
+            "engine.js",
+            "script.js",
+            "healthcare-alerts.css",
+            "healthcare-alerts.js",
+            "healthcare-chatbot.css",
+            "healthcare-chatbot.js",
+            "auth-system.css",
+            "auth-system.js",
+            "firebase-config.js",
+            "firebase-cloud-sync.js",
+            "cloud-pwa.js",
+            "pwa.css",
+            "manifest.json",
+            "service-worker.js",
+            "favicon.png",
+            "assets/**/*",
+            "doctor/**/*",
+            "patient/**/*",
+            "electron/**/*",
+            "build/icon.ico"
+        ],
+        "extraMetadata": {
+            "main": "electron/main.js"
+        },
+        "win": {
+            "target": [
+                {
+                    "target": "nsis",
+                    "arch": [
+                        "x64"
+                    ]
+                }
+            ],
+            "icon": "build/icon.ico",
+            "artifactName": "JeevanBandh-AI-Setup-${version}.${ext}",
+            "publisherName": "JeevanBandh AI"
+        },
+        "nsis": {
+            "oneClick": false,
+            "perMachine": true,
+            "allowElevation": true,
+            "allowToChangeInstallationDirectory": true,
+            "createDesktopShortcut": true,
+            "createStartMenuShortcut": true,
+            "shortcutName": "JeevanBandh AI",
+            "runAfterFinish": true,
+            "deleteAppDataOnUninstall": false,
+            "include": "build/installer.nsh",
+            "installerIcon": "build/icon.ico",
+            "uninstallerIcon": "build/icon.ico",
+            "installerHeaderIcon": "build/icon.ico"
+        }
+    },
+    "devDependencies": {
+        "electron": "^31.7.7",
+        "electron-builder": "^24.13.3",
+        "firebase-tools": "latest"
+    }
+}

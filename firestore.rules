@@ -1,0 +1,28 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isJeevanBandCollection(collectionName) {
+      return collectionName in [
+        'patients',
+        'doctor-notes',
+        'telemetry',
+        'alerts',
+        'monitoring-history',
+        'medicine-schedules',
+        'communication-logs',
+        'device-status',
+        'chatbot-memory',
+        'contact-information'
+      ];
+    }
+
+    // Hackathon MVP mode: open only the named healthcare demo collections.
+    // Before real clinical use, replace this with Firebase Auth + role claims:
+    // patient users read their own record, doctors read assigned patients, and
+    // writes are validated per field.
+    match /{collectionName}/{documentId} {
+      allow read, write: if isJeevanBandCollection(collectionName);
+    }
+  }
+}

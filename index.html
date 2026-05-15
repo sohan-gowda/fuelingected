@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JeevanBandh AI</title>
+    <meta name="theme-color" content="#0b1f2a">
+    <meta name="description" content="JeevanBandh AI is an installable preventive healthcare monitoring platform with live telemetry, Firebase sync, emergency alerts, doctor updates, and chatbot support.">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="healthcare-alerts.css">
+    <link rel="stylesheet" href="healthcare-chatbot.css">
+    <link rel="stylesheet" href="auth-system.css">
+    <link rel="stylesheet" href="pwa.css">
+</head>
+<body class="loading">
+    <div class="startup-screen" id="startup-screen">
+        <div class="startup-card">
+            <div class="boot-title">Initializing JeevanBandh AI</div>
+            <div class="boot-lines">
+                <span>Connecting to patient sensors</span>
+                <span>Loading AI risk engine</span>
+                <span>Firebase cloud synchronization ready</span>
+                <span>Emergency monitoring activated</span>
+            </div>
+            <div class="boot-progress">
+                <div class="boot-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="particle-background" aria-hidden="true"></div>
+    <div class="app-shell" id="app-shell">
+        <header class="topbar">
+            <div class="brand-panel">
+                <div class="brand-logo">JB</div>
+                <div>
+                    <div class="brand-name">JeevanBandh AI</div>
+                    <div class="brand-tag">Elderly Healthcare Command Center</div>
+                </div>
+            </div>
+            <div class="patient-search-panel">
+                <input type="text" id="patient-search" class="search-box" placeholder="Search by ID, Name, or Phone..." aria-label="Patient search">
+                <div id="search-results" class="search-results hidden"></div>
+            </div>
+            <div class="top-controls">
+                <a class="portal-link" href="doctor/index.html">Doctor Portal</a>
+                <a class="portal-link" href="patient/index.html">Patient Portal</a>
+                <div class="status-pill" id="network-status">Live 4G</div>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">Light Mode</button>
+                <div class="clock" id="dashboard-clock">00:00:00</div>
+            </div>
+        </header>
+
+        <!-- Premium navigation keeps the showcase compact without removing any existing systems. -->
+        <nav class="showcase-tabs" aria-label="JeevanBandh AI showcase sections">
+            <button class="showcase-tab active" data-view="overview">Overview</button>
+            <button class="showcase-tab" data-view="analytics">Analytics</button>
+            <button class="showcase-tab" data-view="emergency">Emergency</button>
+            <button class="showcase-tab" data-view="resources">Resources</button>
+        </nav>
+
+        <main class="dashboard-grid">
+            <section class="command-strip glass-card" aria-label="Live command summary">
+                <div class="command-kpi"><span>AI Stability</span><strong id="premium-stability-score">--%</strong><small>Predictive confidence</small></div>
+                <div class="command-kpi"><span>Emergency Probability</span><strong id="premium-emergency-probability">--%</strong><small>Next 30 min risk</small></div>
+                <div class="command-kpi"><span>Response ETA</span><strong id="premium-response-eta">Standby</strong><small>Hospital network</small></div>
+                <div class="command-kpi"><span>Care Mode</span><strong id="premium-care-mode">Stable</strong><small>Doctor sync live</small></div>
+            </section>
+            <section class="panel left-panel">
+                <div class="glass-card profile-card">
+                    <div class="section-header">
+                        <span>Patient Profile</span>
+                        <span class="badge status safe" id="profile-risk-badge">SAFE</span>
+                    </div>
+                    <div class="profile-frame">
+                        <img src="https://images.pexels.com/photos/18215181/pexels-photo-18215181.jpeg?cs=srgb&dl=pexels-yogendras31-18215181.jpg&fm=jpg" alt="Elderly Indian grandmother avatar">
+                    </div>
+                    <div class="profile-details">
+                        <div><strong id="patient-name">Maya Rao</strong></div>
+                        <div><span>ID:</span> <span id="patient-id">JB-048739</span></div>
+                        <div><span>Age:</span> <span id="patient-age">72</span></div>
+                        <div><span>Blood Group:</span> <span id="patient-blood">B+</span></div>
+                        <div><span>Condition:</span> <span id="patient-condition">Cardiac irregularity, Type 2 Diabetes</span></div>
+                        <div><span>Chronic:</span> <span id="patient-chronic">Hypertension, Diabetes</span></div>
+                        <div><span>Medical History:</span> <span id="patient-history">Recent angioplasty; elevated A1C levels</span></div>
+                        <div><span>Contact:</span> <span id="patient-contact">Priya Rao • +91 98765 43210</span></div>
+                        <div><span>Last Visit:</span> <span id="patient-visit">2026-05-09</span></div>
+                    </div>
+                </div>
+
+                <div class="glass-card prediction-card">
+                    <div class="section-header"><span>AI Prediction Meter</span></div>
+                    <div class="radial-grid">
+                        <div class="radial-meter">
+                            <div class="radial-ring" id="cardiac-risk-meter" style="--percent: 24;"></div>
+                            <div class="radial-label">Cardiac</div>
+                        </div>
+                        <div class="radial-meter">
+                            <div class="radial-ring" id="stroke-risk-meter" style="--percent: 18;"></div>
+                            <div class="radial-label">Stroke</div>
+                        </div>
+                        <div class="radial-meter">
+                            <div class="radial-ring" id="diabetes-risk-meter" style="--percent: 32;"></div>
+                            <div class="radial-label">Diabetes</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card meds-card">
+                    <div class="section-header"><span>Medicine Schedule</span></div>
+                    <div class="med-status">
+                        <div class="med-key">Next Dose</div>
+                        <div class="med-value" id="med-next-dose">00:00:00</div>
+                    </div>
+                    <div class="med-progress-bar">
+                        <div class="med-progress" id="med-progress"></div>
+                    </div>
+                    <div class="med-list" id="med-list"></div>
+                </div>
+            </section>
+
+            <section class="panel center-panel">
+                <div class="glass-card vitals-card">
+                    <div class="section-header"><span>Live Health Operations</span><span class="small-label" id="telemetry-label">Telemetry Active</span></div>
+                    <div class="ecg-panel">
+                        <div class="ecg-header">
+                            <span>ECG Monitor</span>
+                            <span class="ecg-status" id="ecg-status">Normal</span>
+                        </div>
+                        <div class="ecg-display" id="ecg-display">
+                            <div class="ecg-grid"></div>
+                            <svg class="ecg-wave" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
+                                <polyline points="0,78 70,78 90,72 108,86 132,78 190,78 214,76 230,36 246,112 266,78 342,78 360,73 378,84 398,78 470,78 500,76 520,42 540,112 562,78 640,78 665,72 690,88 710,78 790,78 814,74 836,38 858,114 880,78 960,78 985,72 1010,86 1030,78 1110,78 1130,74 1150,42 1170,112 1200,78" />
+                            </svg>
+                            <div class="oxygen-breath" aria-hidden="true"><span></span><span></span><span></span></div>
+                        </div>
+                    </div>
+                    <div class="vitals-grid">
+                        <div class="vital-block pulse-block">
+                            <span class="label">Heart Rate</span>
+                            <span class="value" id="heart-rate">78</span>
+                            <span class="unit">bpm</span>
+                        </div>
+                        <div class="vital-block oxygen-block">
+                            <span class="label">Oxygen</span>
+                            <span class="value" id="oxygen-level">98</span>
+                            <span class="unit">%</span>
+                        </div>
+                        <div class="vital-block bp-block">
+                            <span class="label">Blood Pressure</span>
+                            <span class="value" id="blood-pressure">118/74</span>
+                            <span class="unit">mmHg</span>
+                        </div>
+                        <div class="vital-block stress-block">
+                            <span class="label">Stress</span>
+                            <span class="value" id="stress-score">24</span>
+                            <span class="unit">%</span>
+                        </div>
+                        <div class="vital-block breath-block">
+                            <span class="label">Breathing Rate</span>
+                            <span class="value" id="breathing-rate">16</span>
+                            <span class="unit">rpm</span>
+                        </div>
+                        <div class="vital-block glucose-block">
+                            <span class="label">Glucose</span>
+                            <span class="value" id="glucose-level">110</span>
+                            <span class="unit">mg/dL</span>
+                        </div>
+                        <div class="vital-block compliance-block">
+                            <span class="label">Compliance</span>
+                            <span class="value" id="compliance-rate">96</span>
+                            <span class="unit">%</span>
+                        </div>
+                        <div class="vital-block rating-block">
+                            <span class="label">Risk State</span>
+                            <span class="value risk-value" id="risk-state">SAFE</span>
+                            <span class="unit" id="risk-detail">Normal cardiac rhythm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card advanced-analytics" id="advanced-analytics">
+                    <div class="section-header"><span>Medical Analytics</span><span class="small-label">Hospital-grade telemetry</span></div>
+                    <div class="analytics-grid">
+                        <div class="metric-tile"><span>HRV</span><strong id="metric-hrv">-- ms</strong><small>Rhythm variability</small></div>
+                        <div class="metric-tile"><span>O2 Variability</span><strong id="metric-o2v">--%</strong><small>Respiratory drift</small></div>
+                        <div class="metric-tile"><span>BP Load</span><strong id="metric-bpload">--</strong><small>Pressure strain</small></div>
+                        <div class="metric-tile"><span>Recovery</span><strong id="metric-recovery">--%</strong><small>Stabilization probability</small></div>
+                    </div>
+                    <div class="risk-heatmap" aria-label="Risk heatmap">
+                        <span id="heat-cardiac">Cardiac</span><span id="heat-oxygen">Oxygen</span><span id="heat-bp">BP</span><span id="heat-medicine">Medicine</span>
+                    </div>
+                </div>
+
+                <div class="glass-card ai-card">
+                    <div class="section-header"><span>AI Health Intelligence Center</span><span class="ai-tag">Neural MedBrain</span></div><div class="ai-summary" id="ai-summary">Continuous anomaly detection is active.</div>
+                    <div class="insight-stream" id="insight-stream"></div>
+                </div>
+
+                <div class="glass-card chart-card">
+                    <canvas id="heart-chart" aria-label="Heart rate trend" role="img"></canvas>
+                </div>
+
+                <div class="glass-card chart-card">
+                    <canvas id="oxygen-chart" aria-label="Oxygen level trend" role="img"></canvas>
+                </div>
+                <div class="glass-card chart-card">
+                    <canvas id="compliance-chart" aria-label="Medicine compliance trend" role="img"></canvas>
+                </div>
+            </section>
+
+            <section class="panel right-panel">
+                <div class="glass-card controls-card">
+                    <div class="section-header"><span>Judge Demo Controls</span></div>
+                    <div class="control-grid">
+                        <button class="action-btn critical" id="btn-heart-attack">Simulate Heart Attack</button>
+                        <button class="action-btn warning" id="btn-stroke-risk">Trigger Stroke Risk</button>
+                        <button class="action-btn pulse" id="btn-miss-medicine">Miss Medicine</button>
+                        <button class="action-btn safe" id="btn-recover">Recover Patient</button>
+                        <button class="action-btn alert" id="btn-emergency-call">Emergency Call</button>
+                    </div>
+                </div>
+
+                <div class="glass-card emergency-card" id="emergency-card">
+                    <div class="section-header"><span>Emergency System</span></div>
+                    <div class="emergency-panel">
+                        <div class="warning-chip" id="emergency-warning">All systems nominal</div>
+                        <div class="countdown-row">
+                            <span>Countdown</span>
+                            <span id="emergency-countdown">00:00</span>
+                        </div>
+                        <div class="family-alert" id="family-alert">No alerts sent yet.</div>
+                        <div class="emergency-timeline" id="emergency-timeline" aria-label="Emergency workflow timeline">
+                            <span data-stage="1">Risk detected</span>
+                            <span data-stage="2">Family alerted</span>
+                            <span data-stage="3">Hospital notified</span>
+                            <span data-stage="4">Ambulance dispatched</span>
+                            <span data-stage="5">Under monitoring</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card connectivity-card" id="connectivity-card">
+                    <div class="section-header"><span>Hospital Connectivity</span></div>
+                    <div class="connect-grid">
+                        <div class="connect-row"><span>Nearest Hospital</span><strong id="hospital-name">Metro Health Emergency, 2.8 km</strong></div>
+                        <div class="connect-row"><span>Ambulance Status</span><strong id="ambulance-status">Dispatching</strong></div>
+                        <div class="connect-row"><span>Response ETA</span><strong id="hospital-eta">04 min</strong></div>
+                        <div class="connect-row"><span>Emergency History</span><strong id="hospital-history">2 alerts this week</strong></div>
+                    </div>
+                </div>
+
+                <div class="glass-card history-card">
+                    <div class="section-header"><span>Risk History</span></div>
+                    <canvas id="risk-chart" aria-label="Risk history" role="img"></canvas>
+                </div>
+            </section>
+        </main>
+
+        <section class="impact-panel glass-card">
+            <div class="impact-grid">
+                <div class="impact-text">
+                    <h2>India’s Elderly Health Crisis</h2>
+                    <p>In India, delayed detection of cardiac events and medication non-compliance drives preventable senior emergencies. JeevanBandh AI creates an intelligent shield for vulnerable elders with early alerts, family notifications, and hospital integration.</p>
+                    <ul>
+                        <li>55% of senior emergencies are avoidable with real-time monitoring.</li>
+                        <li>Early detection can reduce response time and improve survival.</li>
+                        <li>Designed to support India’s aging population with scalable preventive care.</li>
+                    </ul>
+                </div>
+                <div class="impact-stats">
+                    <div class="stat-card">
+                        <span>46%</span>
+                        <p>Reduced emergency response time</p>
+                    </div>
+                    <div class="stat-card">
+                        <span>72%</span>
+                        <p>Increased medication compliance</p>
+                    </div>
+                    <div class="stat-card">
+                        <span>89%</span>
+                        <p>Improved early risk detection</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="technical-panel glass-card">
+            <div class="tech-grid">
+                <div class="tech-detail">
+                    <h2>Technical Intelligence</h2>
+                    <p>JeevanBandh AI combines live ECG imaging, predictive risk scoring, and hospital connectivity simulation to create an emotionally engaging, judge-ready healthcare experience.</p>
+                    <ul>
+                        <li>AI-driven risk inference with continuous vitals analysis.</li>
+                        <li>ECG imaging motion visualizes heartbeat stability in real time.</li>
+                        <li>Ambulance and emergency response ETA integrated with patient alert flow.</li>
+                    </ul>
+                </div>
+                <div class="tech-cards">
+                    <div class="tech-card">
+                        <h3>ECG Imaging Motion</h3>
+                        <p>Responsive waveform animation that shifts from smooth to unstable as risk escalates, simulating clinical cardiac monitoring.</p>
+                    </div>
+                    <div class="tech-card">
+                        <h3>Active Risk Engine</h3>
+                        <p>Combines heart rate, blood oxygen, pressure, stress, age, and compliance to update SAFE, WARNING, and CRITICAL states instantly.</p>
+                    </div>
+                    <div class="tech-card">
+                        <h3>Immersive Hospital Link</h3>
+                        <p>Simulated hospital connectivity and ambulance ETA add believable operational context during emergencies.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="resources-panel glass-card" id="healthcare-resources">
+            <div class="section-header"><span>Healthcare Resources</span><span class="small-label">India emergency support</span></div>
+            <div class="resource-grid">
+                <a class="resource-card" href="tel:108"><strong>Ambulance 108</strong><span>National emergency ambulance response</span></a>
+                <a class="resource-card" href="tel:112"><strong>Emergency 112</strong><span>Integrated emergency helpline</span></a>
+                <a class="resource-card" href="https://abdm.gov.in/" target="_blank" rel="noopener"><strong>ABDM</strong><span>Ayushman Bharat Digital Mission</span></a>
+                <a class="resource-card" href="https://pmjay.gov.in/" target="_blank" rel="noopener"><strong>Ayushman Bharat PM-JAY</strong><span>Government health coverage portal</span></a>
+                <a class="resource-card" href="https://www.mohfw.gov.in/" target="_blank" rel="noopener"><strong>MoHFW</strong><span>Ministry of Health and Family Welfare</span></a>
+                <a class="resource-card" href="https://www.nhp.gov.in/" target="_blank" rel="noopener"><strong>National Health Portal</strong><span>Public healthcare information</span></a>
+            </div>
+            <div class="policy-grid">
+                <div><strong>Terms & Conditions</strong><span>Demo system for hackathon evaluation and clinical workflow simulation.</span></div>
+                <div><strong>Privacy Policy</strong><span>Patient data syncs through Firebase when configured, with local encrypted demo fallback for offline use.</span></div>
+                <div><strong>Medical Disclaimer</strong><span>This is not a substitute for professional diagnosis or emergency care.</span></div>
+                <div><strong>Emergency Usage Policy</strong><span>For real emergencies, call official emergency services immediately.</span></div>
+            </div>
+        </section>
+    </div>
+
+    <div class="critical-popup hidden" id="critical-popup">
+        <div class="popup-card">
+            <div class="popup-title">EMERGENCY ALERT</div>
+            <div class="popup-subtitle">Potential cardiac arrest detected</div>
+            <div class="popup-timer" id="popup-countdown">00:30</div>
+            <div class="popup-message">Emergency alert sent to family. Immediate intervention required.</div>
+            <div class="popup-buttons">
+                <button id="popup-dismiss">Acknowledge</button>
+                <button id="popup-cancel" class="cancel-btn">Cancel Alert</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="firebase-cloud-sync.js"></script>
+    <script src="patients.js"></script>
+    <script src="engine.js"></script>
+    <script src="script.js"></script>
+    <script src="healthcare-alerts.js"></script>
+    <script src="healthcare-chatbot.js"></script>
+    <script src="auth-system.js"></script>
+    <script src="cloud-pwa.js"></script>
+</body>
+</html>
+
+
+

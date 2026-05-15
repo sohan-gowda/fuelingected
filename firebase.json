@@ -1,0 +1,60 @@
+{
+    "firestore": {
+        "rules": "firestore.rules",
+        "indexes": "firestore.indexes.json"
+    },
+    "hosting": {
+        "public": "dist",
+        "ignore": [
+            "firebase.json",
+            ".firebaserc",
+            "**/.*",
+            "**/node_modules/**",
+            "**/release/**",
+            "**/electron/**",
+            "**/build/**",
+            "**/*.exe",
+            "**/*.zip"
+        ],
+        "cleanUrls": true,
+        "trailingSlash": false,
+        "predeploy": [
+            "npm run build"
+        ],
+        "headers": [
+            {
+                "source": "**/*.@(js|css|png|svg|webp|ico)",
+                "headers": [
+                    {
+                        "key": "Cache-Control",
+                        "value": "public, max-age=86400"
+                    }
+                ]
+            },
+            {
+                "source": "manifest.json",
+                "headers": [
+                    {
+                        "key": "Cache-Control",
+                        "value": "no-cache"
+                    }
+                ]
+            },
+            {
+                "source": "service-worker.js",
+                "headers": [
+                    {
+                        "key": "Cache-Control",
+                        "value": "no-cache"
+                    }
+                ]
+            }
+        ],
+        "rewrites": [
+            {
+                "source": "**",
+                "destination": "/index.html"
+            }
+        ]
+    }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="JeevanBandh AI splash screen">
+  <rect width="1280" height="720" fill="#07121c"/>
+  <path d="M0 540c170-60 278-34 420-78 183-57 251-190 446-172 151 14 241 112 414 60v370H0z" fill="#123549"/>
+  <circle cx="640" cy="330" r="132" fill="#102f3c" stroke="#31df91" stroke-width="8"/>
+  <path d="M542 337h64l24-62 42 128 30-66h36" fill="none" stroke="#57d3ff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="640" y="514" text-anchor="middle" fill="#f5fbff" font-family="Inter, Arial, sans-serif" font-size="54" font-weight="800">JeevanBandh AI</text>
+  <text x="640" y="568" text-anchor="middle" fill="#a8f1d5" font-family="Inter, Arial, sans-serif" font-size="26">AI Preventive Healthcare System</text>
+</svg>

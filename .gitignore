@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Production and desktop build output
+dist/
+release/
+*.zip
+*.exe
+*.blockmap
+
+# Firebase local state
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Environment and secrets
+.env
+.env.*
+*.local
+service-account*.json
+firebase-service-account*.json
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.code-workspace
+.vscode/
+.idea/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.log
