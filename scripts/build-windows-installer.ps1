@@ -11,4 +11,4 @@ npm run dist:win
 
 Write-Host ""
 Write-Host "Installer build complete." -ForegroundColor Green
-Write-Host "Open the release folder and run JeevanBandh-AI-Setup-1.0.0.exe"
+Write-Host "Open the release folder and run FuelInjector-AI-Setup-1.0.0.exe"

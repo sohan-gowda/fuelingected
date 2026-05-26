@@ -1,17 +1,17 @@
 {
     "id": "/",
-    "name": "JeevanBandh AI - Preventive Healthcare System",
-    "short_name": "JeevanBandh AI",
-    "description": "AI Preventive Healthcare Monitoring System with live telemetry, Firebase sync, emergency alerts, doctor updates, and chatbot support.",
+    "name": "FuelInjector.com - AI Automotive Operating System",
+    "short_name": "FuelInjector",
+    "description": "Conversational automotive AI for diagnostics, telemetry intelligence, tuning, maintenance, smart garages, and vehicle marketplace workflows.",
     "start_url": "./index.html",
     "scope": "./",
     "display": "standalone",
     "display_override": ["standalone", "window-controls-overlay", "browser"],
     "orientation": "any",
-    "theme_color": "#0b1f2a",
-    "background_color": "#07121c",
+    "theme_color": "#050505",
+    "background_color": "#050505",
     "lang": "en",
-    "categories": ["health", "medical", "productivity"],
+    "categories": ["auto", "productivity", "utilities"],
     "icons": [
         {
             "src": "assets/icons/icon-192.png",
@@ -36,15 +36,15 @@
     ],
     "shortcuts": [
         {
-            "name": "Doctor Portal",
-            "short_name": "Doctor",
-            "url": "doctor/index.html",
+            "name": "AI Diagnostics",
+            "short_name": "Diagnostics",
+            "url": "index.html#diagnostics",
             "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
         },
         {
-            "name": "Patient Portal",
-            "short_name": "Patient",
-            "url": "patient/index.html",
+            "name": "Smart Garage",
+            "short_name": "Garage",
+            "url": "index.html#garage",
             "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
         }
     ]

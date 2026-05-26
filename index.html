@@ -3,366 +3,434 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JeevanBandh AI</title>
-    <meta name="theme-color" content="#0b1f2a">
-    <meta name="description" content="JeevanBandh AI is an installable preventive healthcare monitoring platform with live telemetry, Firebase sync, emergency alerts, doctor updates, and chatbot support.">
+    <title>FuelInjector.com - AI Automotive OS</title>
+    <meta name="theme-color" content="#050505">
+    <meta name="description" content="FuelInjector.com is a conversational automotive AI operating system for diagnostics, telemetry, tuning, smart garages, and vehicle intelligence.">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="healthcare-alerts.css">
-    <link rel="stylesheet" href="healthcare-chatbot.css">
-    <link rel="stylesheet" href="auth-system.css">
-    <link rel="stylesheet" href="pwa.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ui/main.css">
+    <link rel="stylesheet" href="ui/animations.css">
+    <link rel="stylesheet" href="ui/chat.css">
+    <link rel="stylesheet" href="ui/contextual-os.css">
 </head>
-<body class="loading">
-    <div class="startup-screen" id="startup-screen">
-        <div class="startup-card">
-            <div class="boot-title">Initializing JeevanBandh AI</div>
-            <div class="boot-lines">
-                <span>Connecting to patient sensors</span>
-                <span>Loading AI risk engine</span>
-                <span>Firebase cloud synchronization ready</span>
-                <span>Emergency monitoring activated</span>
-            </div>
-            <div class="boot-progress">
-                <div class="boot-bar"></div>
-            </div>
+<body>
+    <div class="init-screen" id="init-screen">
+        <div class="init-container">
+            <div class="init-scanline" aria-hidden="true"></div>
+            <div class="init-logo">FI</div>
+            <div class="init-title">FuelInjector.com</div>
+            <div class="init-subtitle">Initializing AI diagnostics, garage memory, telemetry cloud, and tuning intelligence</div>
+            <div class="init-progress"><div class="progress-bar"></div></div>
+            <div class="init-status" id="init-status">Waking automotive intelligence core...</div>
         </div>
     </div>
 
-    <div class="particle-background" aria-hidden="true"></div>
-    <div class="app-shell" id="app-shell">
-        <header class="topbar">
-            <div class="brand-panel">
-                <div class="brand-logo">JB</div>
+    <div class="app-root" id="app-root" style="display: none;">
+        <aside class="sidebar" aria-label="FuelInjector navigation">
+            <div class="sidebar-brand">
+                <div class="brand-mark fuel-logo" aria-label="FuelInjector.com">
+                    <svg viewBox="0 0 64 64" role="img" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="fuel-logo-gradient" x1="8" y1="10" x2="56" y2="54" gradientUnits="userSpaceOnUse">
+                                <stop offset="0" stop-color="#ffffff"/>
+                                <stop offset="0.36" stop-color="#00d4ff"/>
+                                <stop offset="0.68" stop-color="#a855f7"/>
+                                <stop offset="1" stop-color="#ff2f5f"/>
+                            </linearGradient>
+                        </defs>
+                        <path class="logo-ring" d="M32 5.5 55 18.8v26.4L32 58.5 9 45.2V18.8L32 5.5Z"/>
+                        <path class="logo-bolt" d="M34.8 11 18 35.2h12.3L27.8 53 46 27.8H33.3L34.8 11Z"/>
+                        <path class="logo-injector" d="M17 21h21.5c5.2 0 8.8 3 8.8 7.6 0 4.8-3.7 7.7-8.8 7.7H28.2"/>
+                    </svg>
+                </div>
                 <div>
-                    <div class="brand-name">JeevanBandh AI</div>
-                    <div class="brand-tag">Elderly Healthcare Command Center</div>
+                    <strong>FuelInjector.com</strong>
+                    <span>AI Automotive OS</span>
                 </div>
             </div>
-            <div class="patient-search-panel">
-                <input type="text" id="patient-search" class="search-box" placeholder="Search by ID, Name, or Phone..." aria-label="Patient search">
-                <div id="search-results" class="search-results hidden"></div>
+
+            <button class="new-chat-btn" id="new-chat-btn"><span class="icon">+</span><span>New Chat</span></button>
+
+            <label class="sidebar-search" for="search-conversations">
+                <span class="icon">/</span>
+                <input type="text" placeholder="Search chats, vehicles, faults" class="search-input" id="search-conversations">
+            </label>
+
+            <div class="theme-console" id="theme-console" aria-label="Visual modes">
+                <button data-visual-theme="cyberpunk" class="active">Cyberpunk</button>
+                <button data-visual-theme="hypercar">Hypercar</button>
+                <button data-visual-theme="formula">Formula 1</button>
+                <button data-visual-theme="stealth">Stealth</button>
+                <button data-visual-theme="holographic">Holographic</button>
+                <button data-visual-theme="neural">AI Neural</button>
             </div>
-            <div class="top-controls">
-                <a class="portal-link" href="doctor/index.html">Doctor Portal</a>
-                <a class="portal-link" href="patient/index.html">Patient Portal</a>
-                <div class="status-pill" id="network-status">Live 4G</div>
-                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">Light Mode</button>
-                <div class="clock" id="dashboard-clock">00:00:00</div>
+
+            <nav class="sidebar-menu">
+                <button class="menu-item active" data-menu="chat"><span class="icon">OV</span><span class="label">Overview</span></button>
+                <button class="menu-item" data-menu="vehicles"><span class="icon">VE</span><span class="label">My Vehicles</span></button>
+                <button class="menu-item" data-menu="diagnostics"><span class="icon">DX</span><span class="label">Diagnostics</span></button>
+                <button class="menu-item" data-menu="chat"><span class="icon">A</span><span class="label">AI Assistant</span></button>
+                <button class="menu-item" data-menu="performance"><span class="icon">TL</span><span class="label">Telemetry</span></button>
+                <button class="menu-item" data-menu="tuning"><span class="icon">ECU</span><span class="label">Tuning Lab</span></button>
+                <button class="menu-item" data-menu="documents"><span class="icon">DOC</span><span class="label">Documents</span></button>
+                <button class="menu-item" data-menu="marketplace"><span class="icon">MK</span><span class="label">Marketplace</span></button>
+                <button class="menu-item" data-menu="racing"><span class="icon">DNA</span><span class="label">Vehicle DNA</span></button>
+                <button class="menu-item" data-menu="maintenance"><span class="icon">MT</span><span class="label">Maintenance</span></button>
+                <button class="menu-item" data-menu="garage"><span class="icon">CL</span><span class="label">Cloud Profiles</span></button>
+                <button class="menu-item" data-menu="network"><span class="icon">N</span><span class="label">Garage Network</span></button>
+                <button class="menu-item" data-menu="multimodal"><span class="icon">+</span><span class="label">Multimodal Intake</span></button>
+            </nav>
+
+            <div class="sidebar-conversations">
+                <div class="section-label">Recent Intelligence</div>
+                <div id="conversations-list"></div>
             </div>
-        </header>
 
-        <!-- Premium navigation keeps the showcase compact without removing any existing systems. -->
-        <nav class="showcase-tabs" aria-label="JeevanBandh AI showcase sections">
-            <button class="showcase-tab active" data-view="overview">Overview</button>
-            <button class="showcase-tab" data-view="analytics">Analytics</button>
-            <button class="showcase-tab" data-view="emergency">Emergency</button>
-            <button class="showcase-tab" data-view="resources">Resources</button>
-        </nav>
+            <div class="sidebar-footer">
+                <button class="menu-item" data-menu="settings"><span class="icon">S</span><span class="label">Settings</span></button>
+                <button class="menu-item" data-menu="profile"><span class="icon">U</span><span class="label">Profile</span></button>
+            </div>
+        </aside>
 
-        <main class="dashboard-grid">
-            <section class="command-strip glass-card" aria-label="Live command summary">
-                <div class="command-kpi"><span>AI Stability</span><strong id="premium-stability-score">--%</strong><small>Predictive confidence</small></div>
-                <div class="command-kpi"><span>Emergency Probability</span><strong id="premium-emergency-probability">--%</strong><small>Next 30 min risk</small></div>
-                <div class="command-kpi"><span>Response ETA</span><strong id="premium-response-eta">Standby</strong><small>Hospital network</small></div>
-                <div class="command-kpi"><span>Care Mode</span><strong id="premium-care-mode">Stable</strong><small>Doctor sync live</small></div>
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <div class="platform-name">FuelInjector.com</div>
+                    <span class="topbar-pill">ChatGPT for Automotive Intelligence</span>
+                </div>
+                <div class="topbar-center">
+                    <div class="ai-status"><div class="status-dot" id="ai-status-dot"></div><span id="ai-status-text">Ready</span></div>
+                    <div class="connectivity-status" id="connectivity-status">Online</div>
+                </div>
+                <div class="topbar-right">
+                    <div class="cloud-sync-status" id="cloud-sync-status"><span class="icon">Cloud</span><span>Garage local</span></div>
+                    <div class="vehicle-sync-status" id="vehicle-sync-status">Vehicle Sync: Live</div>
+                    <button class="notification-btn" id="notification-btn" title="Notifications"><span class="icon">!</span><span class="badge" id="notification-count" style="display: none;">0</span></button>
+                    <button class="user-btn" id="user-menu-btn" title="Profile"><div class="user-avatar" id="user-avatar">FI</div></button>
+                </div>
+            </header>
+
+            <section class="view-container chat-view active" id="chat-view">
+                <div class="cockpit-overview" id="cockpit-overview">
+                    <section class="cockpit-greeting">
+                        <div>
+                            <span class="eyebrow">Garage overview</span>
+                            <h1 id="overview-greeting">Good evening, Sohan</h1>
+                            <p id="overview-brief">Your active vehicle, telemetry cloud, AI memory, documents, and service workflows are synchronized here.</p>
+                        </div>
+                        <div class="system-cluster" aria-label="System state">
+                            <button class="system-pill" type="button" data-quick-action="weather">26 C / Mumbai</button>
+                            <button class="system-pill" type="button" data-quick-action="clock" id="overview-clock">08:42 PM</button>
+                            <button class="system-orb" type="button" data-quick-action="notifications" aria-label="Open notifications"><span id="overview-alert-count">0</span></button>
+                        </div>
+                    </section>
+
+                    <section class="cockpit-grid">
+                        <article class="vehicle-spotlight spatial-panel">
+                            <div class="spotlight-copy">
+                                <button class="vehicle-title-button" type="button" data-quick-action="switch-vehicle">
+                                    <h2 id="spotlight-vehicle">Active Vehicle</h2>
+                                    <span>v</span>
+                                </button>
+                                <p id="spotlight-vin">Digital twin loading</p>
+                                <span class="connection-badge" id="spotlight-connection">Connected</span>
+                            </div>
+                            <div class="vehicle-silhouette" aria-hidden="true">
+                                <div class="car-body"></div>
+                                <div class="car-glow"></div>
+                            </div>
+                            <div class="health-tile">
+                                <span>Health Score</span>
+                                <strong id="spotlight-health">--</strong>
+                                <small id="spotlight-health-label">Analyzing</small>
+                                <div class="sparkline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                            </div>
+                            <div class="spotlight-metrics">
+                                <button type="button" data-quick-action="fuel"><span>Fuel Level</span><strong id="metric-fuel-level">72%</strong><small id="metric-range">362 km range</small></button>
+                                <button type="button" data-quick-action="thermal"><span>Engine Temp</span><strong id="metric-engine-temp">-- C</strong><small id="metric-temp-label">Stable</small></button>
+                                <button type="button" data-quick-action="battery"><span>Battery</span><strong id="metric-battery">-- V</strong><small>Good</small></button>
+                                <button type="button" data-quick-action="pressure"><span>Tyre Pressure</span><strong>32 PSI</strong><small>All good</small></button>
+                                <button type="button" data-quick-action="telemetry"><span>Live Telemetry</span><strong id="metric-live-feed">30 parameters</strong><small>Open stream</small></button>
+                            </div>
+                        </article>
+
+                        <article class="assistant-card spatial-panel">
+                            <div>
+                                <span class="eyebrow">AI Assistant</span>
+                                <h2>How can I help with your vehicle today?</h2>
+                            </div>
+                            <button class="assistant-orb" type="button" data-quick-action="ask-ai" aria-label="Focus AI assistant">A</button>
+                            <div class="voice-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        </article>
+
+                        <article class="quick-actions spatial-panel">
+                            <div class="quick-head">
+                                <div>
+                                    <span class="eyebrow">Quick Actions</span>
+                                    <h2>Customize your experience</h2>
+                                </div>
+                                <button type="button" class="mini-button" data-quick-action="more">More</button>
+                            </div>
+                            <div class="quick-action-grid">
+                                <button type="button" data-quick-action="obd"><span>OBD</span><strong>OBD Scan</strong></button>
+                                <button type="button" data-quick-action="live-telemetry"><span>LIVE</span><strong>Live Telemetry</strong></button>
+                                <button type="button" data-quick-action="tune"><span>ECU</span><strong>Tune ECU</strong></button>
+                                <button type="button" data-quick-action="maintenance"><span>MT</span><strong>Maintenance</strong></button>
+                                <button type="button" data-quick-action="documents"><span>DOC</span><strong>Docs</strong></button>
+                            </div>
+                        </article>
+                    </section>
+                </div>
+
+                <div class="hero-telemetry">
+                    <div class="vehicle-canvas-shell">
+                        <canvas id="vehicle-canvas" aria-label="3D vehicle telemetry visualization"></canvas>
+                        <div class="telemetry-overlay">
+                            <span id="telemetry-rpm">4,200 RPM</span>
+                            <span id="telemetry-temp">92 C</span>
+                            <span id="telemetry-boost">0.8 bar</span>
+                        </div>
+                        <div class="digital-twin-readout">
+                            <span>Digital Twin</span>
+                            <strong id="digital-twin-state">Synchronizing</strong>
+                        </div>
+                    </div>
+                    <aside class="context-rail" id="context-rail">
+                        <div class="context-card primary">
+                            <span class="context-kicker">AI diagnostics</span>
+                            <strong id="risk-summary">Engine stable</strong>
+                            <p id="risk-detail">No critical drivetrain anomaly. Telemetry will surface only when it adds signal.</p>
+                        </div>
+                        <div class="context-card">
+                            <span class="context-kicker">Garage memory</span>
+                            <div id="memory-brief">Loading vehicle context...</div>
+                        </div>
+                        <div class="context-card">
+                            <span class="context-kicker">Next best actions</span>
+                            <div id="next-actions"></div>
+                        </div>
+                        <div class="context-card cognition-card">
+                            <span class="context-kicker">AI thought stream</span>
+                            <div id="cognition-stream"></div>
+                        </div>
+                    </aside>
+                </div>
+
+                <div class="predictive-strip" id="predictive-strip">
+                    <div class="predictive-tile"><span>Failure Probability</span><strong id="metric-failure">--%</strong></div>
+                    <div class="predictive-tile"><span>Stress Index</span><strong id="metric-stress">--</strong></div>
+                    <div class="predictive-tile"><span>Mechanical Confidence</span><strong id="metric-confidence">--</strong></div>
+                    <div class="predictive-tile"><span>ECU Stability</span><strong id="metric-ecu">--</strong></div>
+                    <div class="predictive-tile"><span>Thermal Load</span><strong id="metric-thermal">--</strong></div>
+                    <div class="predictive-tile"><span>Drive Aggression</span><strong id="metric-aggression">--</strong></div>
+                </div>
+
+                <div class="consciousness-ribbon" id="consciousness-ribbon">
+                    <section class="soul-card">
+                        <span>Vehicle Soul</span>
+                        <strong id="vehicle-soul-name">Learning machine personality</strong>
+                        <p id="vehicle-soul-line">Building a living profile from telemetry, tuning, and driver behavior.</p>
+                    </section>
+                    <section class="dna-card">
+                        <div class="dna-head"><span>Vehicle DNA</span><strong id="vehicle-dna-score">--</strong></div>
+                        <div class="dna-bars" id="vehicle-dna-bars"></div>
+                    </section>
+                    <section class="realworld-card">
+                        <div class="dna-head"><span>Real World Link</span><strong id="realworld-state">Urban night</strong></div>
+                        <div class="realworld-actions">
+                            <button data-singularity-action="urban">Urban</button>
+                            <button data-singularity-action="highway">Highway</button>
+                            <button data-singularity-action="track">Track</button>
+                            <button data-singularity-action="monsoon">Rain</button>
+                        </div>
+                    </section>
+                    <section class="autonomy-card">
+                        <div class="dna-head"><span>Autonomous Mode</span><strong id="autonomy-state">Observing</strong></div>
+                        <button class="autonomy-toggle" id="autonomy-toggle">Activate vehicle consciousness</button>
+                    </section>
+                </div>
+
+                <div class="omega-nexus" id="omega-nexus">
+                    <section class="omega-panel ai-core-panel">
+                        <div class="omega-panel-head">
+                            <span>AI Nexus</span>
+                            <strong id="omega-mode-label">Adaptive Intelligence</strong>
+                        </div>
+                        <div class="omega-command-grid">
+                            <button class="omega-command" data-omega-action="forensics"><span>Forensics</span><strong>Detect hidden tuning</strong></button>
+                            <button class="omega-command" data-omega-action="tuning-lab"><span>Tuning Lab</span><strong>Simulate upgrades</strong></button>
+                            <button class="omega-command" data-omega-action="connectivity"><span>Car Link</span><strong>Pair vehicle OS</strong></button>
+                            <button class="omega-command" data-omega-action="ecosystem"><span>Universe</span><strong>Generate next layers</strong></button>
+                        </div>
+                    </section>
+                    <section class="omega-panel connectivity-panel">
+                        <div class="omega-panel-head">
+                            <span>Vehicle Connectivity</span>
+                            <strong id="omega-connection-state">OBD-II standby</strong>
+                        </div>
+                        <div class="connection-orbit" aria-hidden="true">
+                            <i></i><i></i><i></i>
+                        </div>
+                        <div class="omega-mini-grid">
+                            <button class="omega-chip" data-omega-action="carplay">CarPlay</button>
+                            <button class="omega-chip" data-omega-action="android-auto">Android Auto</button>
+                            <button class="omega-chip" data-omega-action="bluetooth-ecu">Bluetooth ECU</button>
+                        </div>
+                    </section>
+                    <section class="omega-panel theme-panel">
+                        <div class="omega-panel-head">
+                            <span>Adaptive RGB Engine</span>
+                            <strong id="omega-theme-state">Telemetry Blue</strong>
+                        </div>
+                        <div class="theme-swatches">
+                            <button class="theme-swatch cyan active" data-theme="stable" title="Telemetry blue"></button>
+                            <button class="theme-swatch red" data-theme="aggressive" title="Aggressive red"></button>
+                            <button class="theme-swatch violet" data-theme="cognition" title="AI cognition violet"></button>
+                            <button class="theme-swatch gold" data-theme="performance" title="Performance gold"></button>
+                        </div>
+                        <label class="motion-toggle"><input type="checkbox" id="omega-audio-toggle"> <span>Audio-visual feedback</span></label>
+                    </section>
+                </div>
+
+                <div class="chat-stage">
+                    <div class="messages-area" id="messages-area" aria-live="polite"></div>
+                </div>
+
+                <div class="input-area">
+                    <div class="input-suggestions" id="input-suggestions">
+                        <button class="suggestion-chip" data-prompt="Analyze my engine condition">Analyze engine condition</button>
+                        <button class="suggestion-chip" data-prompt="My bike mileage dropped">Mileage dropped</button>
+                        <button class="suggestion-chip" data-prompt="Explain my turbo lag and tuning options">Turbo lag tuning</button>
+                        <button class="suggestion-chip" data-prompt="Compare my car with a used performance hatch">Compare vehicles</button>
+                    </div>
+                    <div class="input-container">
+                        <button class="voice-btn" id="voice-btn" title="Voice diagnostics"><span class="icon">Mic</span></button>
+                        <textarea id="message-input" placeholder="Ask FuelInjector AI about diagnostics, tuning, fuel economy, maintenance, or vehicles..." class="message-input" rows="1"></textarea>
+                        <button class="attach-btn" id="attach-btn" title="Attach OBD or service data"><span class="icon">OBD</span></button>
+                        <button class="send-btn" id="send-btn" title="Send"><span class="icon">Send</span></button>
+                    </div>
+                </div>
             </section>
-            <section class="panel left-panel">
-                <div class="glass-card profile-card">
-                    <div class="section-header">
-                        <span>Patient Profile</span>
-                        <span class="badge status safe" id="profile-risk-badge">SAFE</span>
-                    </div>
-                    <div class="profile-frame">
-                        <img src="https://images.pexels.com/photos/18215181/pexels-photo-18215181.jpeg?cs=srgb&dl=pexels-yogendras31-18215181.jpg&fm=jpg" alt="Elderly Indian grandmother avatar">
-                    </div>
-                    <div class="profile-details">
-                        <div><strong id="patient-name">Maya Rao</strong></div>
-                        <div><span>ID:</span> <span id="patient-id">JB-048739</span></div>
-                        <div><span>Age:</span> <span id="patient-age">72</span></div>
-                        <div><span>Blood Group:</span> <span id="patient-blood">B+</span></div>
-                        <div><span>Condition:</span> <span id="patient-condition">Cardiac irregularity, Type 2 Diabetes</span></div>
-                        <div><span>Chronic:</span> <span id="patient-chronic">Hypertension, Diabetes</span></div>
-                        <div><span>Medical History:</span> <span id="patient-history">Recent angioplasty; elevated A1C levels</span></div>
-                        <div><span>Contact:</span> <span id="patient-contact">Priya Rao • +91 98765 43210</span></div>
-                        <div><span>Last Visit:</span> <span id="patient-visit">2026-05-09</span></div>
-                    </div>
-                </div>
 
-                <div class="glass-card prediction-card">
-                    <div class="section-header"><span>AI Prediction Meter</span></div>
-                    <div class="radial-grid">
-                        <div class="radial-meter">
-                            <div class="radial-ring" id="cardiac-risk-meter" style="--percent: 24;"></div>
-                            <div class="radial-label">Cardiac</div>
+            <section class="view-container" id="garage-view"><div class="view-header"><h2>Smart Garage</h2><p class="subtitle">Vehicles, service memory, tuning profiles, invoices, and ownership intelligence.</p></div><div class="view-body" id="garage-list"></div></section>
+            <section class="view-container" id="vehicles-view"><div class="view-header"><h2>Vehicles</h2><p class="subtitle">Saved cars and bikes with engine, mileage, mods, and telemetry state.</p></div><div class="view-body" id="vehicles-list"></div></section>
+            <section class="view-container diagnostics-cockpit-view" id="diagnostics-view">
+                <div class="diagnostics-shell">
+                    <aside class="diagnostic-sidebar">
+                        <button class="back-chip" type="button" data-diagnostic-action="overview">Back</button>
+                        <div>
+                            <span class="eyebrow">Engine Diagnostics</span>
+                            <h2>Real-time scan & analysis</h2>
                         </div>
-                        <div class="radial-meter">
-                            <div class="radial-ring" id="stroke-risk-meter" style="--percent: 18;"></div>
-                            <div class="radial-label">Stroke</div>
-                        </div>
-                        <div class="radial-meter">
-                            <div class="radial-ring" id="diabetes-risk-meter" style="--percent: 32;"></div>
-                            <div class="radial-label">Diabetes</div>
-                        </div>
-                    </div>
-                </div>
+                        <div class="diagnostic-system-list" id="diagnostic-system-list"></div>
+                    </aside>
 
-                <div class="glass-card meds-card">
-                    <div class="section-header"><span>Medicine Schedule</span></div>
-                    <div class="med-status">
-                        <div class="med-key">Next Dose</div>
-                        <div class="med-value" id="med-next-dose">00:00:00</div>
-                    </div>
-                    <div class="med-progress-bar">
-                        <div class="med-progress" id="med-progress"></div>
-                    </div>
-                    <div class="med-list" id="med-list"></div>
+                    <section class="engine-stage">
+                        <div class="diagnostic-tabs" role="tablist" aria-label="Diagnostics view mode">
+                            <button class="active" type="button" data-diagnostic-action="view-3d">3D View</button>
+                            <button type="button" data-diagnostic-action="data-graph">Data Graph</button>
+                            <button type="button" data-diagnostic-action="live-feed">Live Feed</button>
+                        </div>
+                        <div class="engine-hologram" aria-label="Holographic engine visualization">
+                            <div class="engine-scanline"></div>
+                            <div class="engine-platform"></div>
+                            <div class="engine-core">
+                                <i class="engine-block"></i>
+                                <i class="engine-manifold"></i>
+                                <i class="engine-pipe"></i>
+                                <i class="engine-turbo"></i>
+                                <i class="engine-node node-a"></i>
+                                <i class="engine-node node-b"></i>
+                                <i class="engine-node node-c"></i>
+                            </div>
+                        </div>
+                        <div class="engine-toolbar">
+                            <button class="active" type="button" data-diagnostic-action="engine">ENG</button>
+                            <button type="button" data-diagnostic-action="alerts">WARN</button>
+                            <button type="button" data-diagnostic-action="air">AIR</button>
+                            <button type="button" data-diagnostic-action="fuel">FUEL</button>
+                            <button type="button" data-diagnostic-action="brake">ABS</button>
+                            <button type="button" data-diagnostic-action="run-scan">SCAN</button>
+                        </div>
+                    </section>
+
+                    <aside class="diagnostic-insights">
+                        <article class="engine-overview-panel spatial-panel">
+                            <span class="eyebrow">Engine Overview</span>
+                            <h3 id="engine-status-title">Running Smoothly</h3>
+                            <div class="engine-stat-grid">
+                                <div><span>Power Output</span><strong id="diag-power">-- HP</strong></div>
+                                <div><span>Torque</span><strong id="diag-torque">-- Nm</strong></div>
+                                <div><span>RPM</span><strong id="diag-rpm">-- rpm</strong></div>
+                                <div><span>Engine Load</span><strong id="diag-load">--%</strong></div>
+                            </div>
+                            <div class="wireframe-car" aria-hidden="true"><i></i></div>
+                            <button type="button" data-diagnostic-action="full-report">View Full Report</button>
+                        </article>
+
+                        <article class="recent-alerts-panel spatial-panel">
+                            <div class="panel-row">
+                                <span class="eyebrow">Recent Alerts</span>
+                                <button type="button" data-diagnostic-action="alerts">View All</button>
+                            </div>
+                            <div id="diagnostic-alerts-list"></div>
+                            <button class="run-scan-button" type="button" data-diagnostic-action="run-scan">Run Full System Scan</button>
+                        </article>
+                    </aside>
                 </div>
+                <div class="view-body diagnostic-card-fallback" id="diagnostics-list"></div>
             </section>
-
-            <section class="panel center-panel">
-                <div class="glass-card vitals-card">
-                    <div class="section-header"><span>Live Health Operations</span><span class="small-label" id="telemetry-label">Telemetry Active</span></div>
-                    <div class="ecg-panel">
-                        <div class="ecg-header">
-                            <span>ECG Monitor</span>
-                            <span class="ecg-status" id="ecg-status">Normal</span>
-                        </div>
-                        <div class="ecg-display" id="ecg-display">
-                            <div class="ecg-grid"></div>
-                            <svg class="ecg-wave" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
-                                <polyline points="0,78 70,78 90,72 108,86 132,78 190,78 214,76 230,36 246,112 266,78 342,78 360,73 378,84 398,78 470,78 500,76 520,42 540,112 562,78 640,78 665,72 690,88 710,78 790,78 814,74 836,38 858,114 880,78 960,78 985,72 1010,86 1030,78 1110,78 1130,74 1150,42 1170,112 1200,78" />
-                            </svg>
-                            <div class="oxygen-breath" aria-hidden="true"><span></span><span></span><span></span></div>
-                        </div>
-                    </div>
-                    <div class="vitals-grid">
-                        <div class="vital-block pulse-block">
-                            <span class="label">Heart Rate</span>
-                            <span class="value" id="heart-rate">78</span>
-                            <span class="unit">bpm</span>
-                        </div>
-                        <div class="vital-block oxygen-block">
-                            <span class="label">Oxygen</span>
-                            <span class="value" id="oxygen-level">98</span>
-                            <span class="unit">%</span>
-                        </div>
-                        <div class="vital-block bp-block">
-                            <span class="label">Blood Pressure</span>
-                            <span class="value" id="blood-pressure">118/74</span>
-                            <span class="unit">mmHg</span>
-                        </div>
-                        <div class="vital-block stress-block">
-                            <span class="label">Stress</span>
-                            <span class="value" id="stress-score">24</span>
-                            <span class="unit">%</span>
-                        </div>
-                        <div class="vital-block breath-block">
-                            <span class="label">Breathing Rate</span>
-                            <span class="value" id="breathing-rate">16</span>
-                            <span class="unit">rpm</span>
-                        </div>
-                        <div class="vital-block glucose-block">
-                            <span class="label">Glucose</span>
-                            <span class="value" id="glucose-level">110</span>
-                            <span class="unit">mg/dL</span>
-                        </div>
-                        <div class="vital-block compliance-block">
-                            <span class="label">Compliance</span>
-                            <span class="value" id="compliance-rate">96</span>
-                            <span class="unit">%</span>
-                        </div>
-                        <div class="vital-block rating-block">
-                            <span class="label">Risk State</span>
-                            <span class="value risk-value" id="risk-state">SAFE</span>
-                            <span class="unit" id="risk-detail">Normal cardiac rhythm</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="glass-card advanced-analytics" id="advanced-analytics">
-                    <div class="section-header"><span>Medical Analytics</span><span class="small-label">Hospital-grade telemetry</span></div>
-                    <div class="analytics-grid">
-                        <div class="metric-tile"><span>HRV</span><strong id="metric-hrv">-- ms</strong><small>Rhythm variability</small></div>
-                        <div class="metric-tile"><span>O2 Variability</span><strong id="metric-o2v">--%</strong><small>Respiratory drift</small></div>
-                        <div class="metric-tile"><span>BP Load</span><strong id="metric-bpload">--</strong><small>Pressure strain</small></div>
-                        <div class="metric-tile"><span>Recovery</span><strong id="metric-recovery">--%</strong><small>Stabilization probability</small></div>
-                    </div>
-                    <div class="risk-heatmap" aria-label="Risk heatmap">
-                        <span id="heat-cardiac">Cardiac</span><span id="heat-oxygen">Oxygen</span><span id="heat-bp">BP</span><span id="heat-medicine">Medicine</span>
-                    </div>
-                </div>
-
-                <div class="glass-card ai-card">
-                    <div class="section-header"><span>AI Health Intelligence Center</span><span class="ai-tag">Neural MedBrain</span></div><div class="ai-summary" id="ai-summary">Continuous anomaly detection is active.</div>
-                    <div class="insight-stream" id="insight-stream"></div>
-                </div>
-
-                <div class="glass-card chart-card">
-                    <canvas id="heart-chart" aria-label="Heart rate trend" role="img"></canvas>
-                </div>
-
-                <div class="glass-card chart-card">
-                    <canvas id="oxygen-chart" aria-label="Oxygen level trend" role="img"></canvas>
-                </div>
-                <div class="glass-card chart-card">
-                    <canvas id="compliance-chart" aria-label="Medicine compliance trend" role="img"></canvas>
-                </div>
-            </section>
-
-            <section class="panel right-panel">
-                <div class="glass-card controls-card">
-                    <div class="section-header"><span>Judge Demo Controls</span></div>
-                    <div class="control-grid">
-                        <button class="action-btn critical" id="btn-heart-attack">Simulate Heart Attack</button>
-                        <button class="action-btn warning" id="btn-stroke-risk">Trigger Stroke Risk</button>
-                        <button class="action-btn pulse" id="btn-miss-medicine">Miss Medicine</button>
-                        <button class="action-btn safe" id="btn-recover">Recover Patient</button>
-                        <button class="action-btn alert" id="btn-emergency-call">Emergency Call</button>
-                    </div>
-                </div>
-
-                <div class="glass-card emergency-card" id="emergency-card">
-                    <div class="section-header"><span>Emergency System</span></div>
-                    <div class="emergency-panel">
-                        <div class="warning-chip" id="emergency-warning">All systems nominal</div>
-                        <div class="countdown-row">
-                            <span>Countdown</span>
-                            <span id="emergency-countdown">00:00</span>
-                        </div>
-                        <div class="family-alert" id="family-alert">No alerts sent yet.</div>
-                        <div class="emergency-timeline" id="emergency-timeline" aria-label="Emergency workflow timeline">
-                            <span data-stage="1">Risk detected</span>
-                            <span data-stage="2">Family alerted</span>
-                            <span data-stage="3">Hospital notified</span>
-                            <span data-stage="4">Ambulance dispatched</span>
-                            <span data-stage="5">Under monitoring</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="glass-card connectivity-card" id="connectivity-card">
-                    <div class="section-header"><span>Hospital Connectivity</span></div>
-                    <div class="connect-grid">
-                        <div class="connect-row"><span>Nearest Hospital</span><strong id="hospital-name">Metro Health Emergency, 2.8 km</strong></div>
-                        <div class="connect-row"><span>Ambulance Status</span><strong id="ambulance-status">Dispatching</strong></div>
-                        <div class="connect-row"><span>Response ETA</span><strong id="hospital-eta">04 min</strong></div>
-                        <div class="connect-row"><span>Emergency History</span><strong id="hospital-history">2 alerts this week</strong></div>
-                    </div>
-                </div>
-
-                <div class="glass-card history-card">
-                    <div class="section-header"><span>Risk History</span></div>
-                    <canvas id="risk-chart" aria-label="Risk history" role="img"></canvas>
-                </div>
-            </section>
+            <section class="view-container" id="maintenance-view"><div class="view-header"><h2>Maintenance Logs</h2><p class="subtitle">Service intervals, parts replaced, invoices, and upcoming work.</p></div><div class="view-body" id="maintenance-list"></div></section>
+            <section class="view-container" id="fuel-view"><div class="view-header"><h2>Fuel Analytics</h2><p class="subtitle">Mileage, fuel spend, injector efficiency, and driving pattern impact.</p></div><div class="view-body" id="fuel-list"></div></section>
+            <section class="view-container" id="ecu-view"><div class="view-header"><h2>ECU Reports</h2><p class="subtitle">Timing, AFR, boost, throttle response, and sensor-derived insights.</p></div><div class="view-body" id="ecu-list"></div></section>
+            <section class="view-container" id="performance-view"><div class="view-header"><h2>Performance Insights</h2><p class="subtitle">Acceleration, braking, tires, suspension, and drivability analysis.</p></div><div class="view-body" id="performance-list"></div></section>
+            <section class="view-container" id="tuning-view"><div class="view-header"><h2>Tuning Assistant</h2><p class="subtitle">ECU remap ideas, upgrades, reliability checks, and build paths.</p></div><div class="view-body" id="tuning-list"></div></section>
+            <section class="view-container" id="documents-view"><div class="view-header"><h2>Vehicle Documents</h2><p class="subtitle">RC, insurance, service invoices, modification papers, warranties, expiry reminders, and AI classification.</p></div><div class="view-body document-workspace"><label class="upload-zone document-upload" for="document-input"><input id="document-input" type="file" accept="image/*,.pdf,.txt,.csv,.json" multiple><span>Drop or select vehicle documents</span><strong>FuelInjector classifies metadata, stores secure records, links them to the active vehicle, and creates renewal intelligence.</strong></label><div id="documents-list"></div></div></section>
+            <section class="view-container" id="marketplace-view"><div class="view-header"><h2>Vehicle Marketplace</h2><p class="subtitle">AI pricing, buy/sell recommendations, and performance comparisons.</p></div><div class="view-body" id="marketplace-list"></div></section>
+            <section class="view-container" id="network-view"><div class="view-header"><h2>Garage Network</h2><p class="subtitle">Community builds, mechanic collaboration, telemetry comparisons, and crowd intelligence.</p></div><div class="view-body" id="network-list"></div></section>
+            <section class="view-container" id="racing-view"><div class="view-header"><h2>Racing Mode</h2><p class="subtitle">Acceleration, braking, traction, cornering, and performance efficiency.</p></div><div class="view-body" id="racing-list"></div></section>
+            <section class="view-container" id="multimodal-view"><div class="view-header"><h2>Multimodal AI</h2><p class="subtitle">Upload dashboard scans, engine bay photos, service invoices, telemetry files, or sound clips.</p></div><div class="view-body multimodal-panel"><label class="upload-zone" for="multimodal-input"><input id="multimodal-input" type="file" accept="image/*,audio/*,.csv,.json,.txt,.pdf" multiple><span>Drop files or select diagnostic media</span><strong>Dashboard OCR, engine image review, sound analysis, and telemetry visualization</strong></label><div id="multimodal-results"></div></div></section>
+            <section class="view-container" id="settings-view"><div class="view-header"><h2>Settings</h2><p class="subtitle">Cloud sync, voice diagnostics, telemetry frequency, and garage preferences.</p></div><div class="view-body" id="settings-panel"></div></section>
+            <section class="view-container" id="profile-view"><div class="view-header"><h2>Profile</h2><p class="subtitle">Driver profile and automotive preferences used by FuelInjector AI.</p></div><div class="view-body" id="profile-panel"></div></section>
         </main>
 
-        <section class="impact-panel glass-card">
-            <div class="impact-grid">
-                <div class="impact-text">
-                    <h2>India’s Elderly Health Crisis</h2>
-                    <p>In India, delayed detection of cardiac events and medication non-compliance drives preventable senior emergencies. JeevanBandh AI creates an intelligent shield for vulnerable elders with early alerts, family notifications, and hospital integration.</p>
-                    <ul>
-                        <li>55% of senior emergencies are avoidable with real-time monitoring.</li>
-                        <li>Early detection can reduce response time and improve survival.</li>
-                        <li>Designed to support India’s aging population with scalable preventive care.</li>
-                    </ul>
-                </div>
-                <div class="impact-stats">
-                    <div class="stat-card">
-                        <span>46%</span>
-                        <p>Reduced emergency response time</p>
-                    </div>
-                    <div class="stat-card">
-                        <span>72%</span>
-                        <p>Increased medication compliance</p>
-                    </div>
-                    <div class="stat-card">
-                        <span>89%</span>
-                        <p>Improved early risk detection</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="technical-panel glass-card">
-            <div class="tech-grid">
-                <div class="tech-detail">
-                    <h2>Technical Intelligence</h2>
-                    <p>JeevanBandh AI combines live ECG imaging, predictive risk scoring, and hospital connectivity simulation to create an emotionally engaging, judge-ready healthcare experience.</p>
-                    <ul>
-                        <li>AI-driven risk inference with continuous vitals analysis.</li>
-                        <li>ECG imaging motion visualizes heartbeat stability in real time.</li>
-                        <li>Ambulance and emergency response ETA integrated with patient alert flow.</li>
-                    </ul>
-                </div>
-                <div class="tech-cards">
-                    <div class="tech-card">
-                        <h3>ECG Imaging Motion</h3>
-                        <p>Responsive waveform animation that shifts from smooth to unstable as risk escalates, simulating clinical cardiac monitoring.</p>
-                    </div>
-                    <div class="tech-card">
-                        <h3>Active Risk Engine</h3>
-                        <p>Combines heart rate, blood oxygen, pressure, stress, age, and compliance to update SAFE, WARNING, and CRITICAL states instantly.</p>
-                    </div>
-                    <div class="tech-card">
-                        <h3>Immersive Hospital Link</h3>
-                        <p>Simulated hospital connectivity and ambulance ETA add believable operational context during emergencies.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="resources-panel glass-card" id="healthcare-resources">
-            <div class="section-header"><span>Healthcare Resources</span><span class="small-label">India emergency support</span></div>
-            <div class="resource-grid">
-                <a class="resource-card" href="tel:108"><strong>Ambulance 108</strong><span>National emergency ambulance response</span></a>
-                <a class="resource-card" href="tel:112"><strong>Emergency 112</strong><span>Integrated emergency helpline</span></a>
-                <a class="resource-card" href="https://abdm.gov.in/" target="_blank" rel="noopener"><strong>ABDM</strong><span>Ayushman Bharat Digital Mission</span></a>
-                <a class="resource-card" href="https://pmjay.gov.in/" target="_blank" rel="noopener"><strong>Ayushman Bharat PM-JAY</strong><span>Government health coverage portal</span></a>
-                <a class="resource-card" href="https://www.mohfw.gov.in/" target="_blank" rel="noopener"><strong>MoHFW</strong><span>Ministry of Health and Family Welfare</span></a>
-                <a class="resource-card" href="https://www.nhp.gov.in/" target="_blank" rel="noopener"><strong>National Health Portal</strong><span>Public healthcare information</span></a>
-            </div>
-            <div class="policy-grid">
-                <div><strong>Terms & Conditions</strong><span>Demo system for hackathon evaluation and clinical workflow simulation.</span></div>
-                <div><strong>Privacy Policy</strong><span>Patient data syncs through Firebase when configured, with local encrypted demo fallback for offline use.</span></div>
-                <div><strong>Medical Disclaimer</strong><span>This is not a substitute for professional diagnosis or emergency care.</span></div>
-                <div><strong>Emergency Usage Policy</strong><span>For real emergencies, call official emergency services immediately.</span></div>
-            </div>
-        </section>
-    </div>
-
-    <div class="critical-popup hidden" id="critical-popup">
-        <div class="popup-card">
-            <div class="popup-title">EMERGENCY ALERT</div>
-            <div class="popup-subtitle">Potential cardiac arrest detected</div>
-            <div class="popup-timer" id="popup-countdown">00:30</div>
-            <div class="popup-message">Emergency alert sent to family. Immediate intervention required.</div>
-            <div class="popup-buttons">
-                <button id="popup-dismiss">Acknowledge</button>
-                <button id="popup-cancel" class="cancel-btn">Cancel Alert</button>
-            </div>
+        <div class="notification-panel" id="notification-panel">
+            <div class="notification-header"><h3>Notifications</h3><button class="close-btn" id="close-notifications">x</button></div>
+            <div class="notification-list" id="notification-list"></div>
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="firebase-config.js"></script>
-    <script src="firebase-cloud-sync.js"></script>
-    <script src="patients.js"></script>
-    <script src="engine.js"></script>
-    <script src="script.js"></script>
-    <script src="healthcare-alerts.js"></script>
-    <script src="healthcare-chatbot.js"></script>
-    <script src="auth-system.js"></script>
-    <script src="cloud-pwa.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-functions-compat.js"></script>
+    <script src="core/config.js"></script>
+    <script src="core/memory-system.js"></script>
+    <script src="core/telemetry-intelligence.js"></script>
+    <script src="core/fault-cognition.js"></script>
+    <script src="core/agentic-cognition.js"></script>
+    <script src="core/automotive-search.js"></script>
+    <script src="core/ai-engine.js"></script>
+    <script src="core/ui-controller.js"></script>
+    <script src="core/notification-system.js"></script>
+    <script src="core/voice-engine.js"></script>
+    <script src="core/vehicle-visualization.js"></script>
+    <script src="core/omega-ecosystem.js"></script>
+    <script src="core/singularity-consciousness.js"></script>
+    <script src="core/visual-system.js"></script>
+    <script src="core/production-data.js"></script>
+    <script src="core/document-system.js"></script>
+    <script src="core/connectivity-system.js"></script>
+    <script src="core/interface-orchestrator.js"></script>
+    <script src="core/init.js"></script>
+    <script src="core/cloud-sync.js"></script>
 </body>
 </html>
-
-
-

@@ -1,10 +1,10 @@
 const { contextBridge, ipcRenderer } = require("electron");
 
-contextBridge.exposeInMainWorld("JBHDesktop", {
+contextBridge.exposeInMainWorld("FuelInjectorDesktop", {
     isDesktop: true,
-    getRuntime: () => ipcRenderer.invoke("jbh:get-runtime")
+    getRuntime: () => ipcRenderer.invoke("fuelinjector:get-runtime")
 });
 
 window.addEventListener("DOMContentLoaded", () => {
-    document.documentElement.classList.add("jbh-electron-runtime");
+    document.documentElement.classList.add("fuelinjector-electron-runtime");
 });

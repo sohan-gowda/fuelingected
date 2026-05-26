@@ -1,0 +1,175 @@
+/* FuelInjector.com — Apple-Grade Motion System */
+
+/* ─── Spring Easing Tokens ─────────────────────────────────────────────────── */
+:root {
+    --spring-snappy:  380ms cubic-bezier(0.16, 1, 0.3, 1);
+    --spring-smooth:  520ms cubic-bezier(0.16, 1, 0.3, 1);
+    --spring-drift:   780ms cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out-expo:  320ms cubic-bezier(0.19, 1, 0.22, 1);
+    --ease-cinematic: 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ─── GPU Compositing Layer ─────────────────────────────────────────────────── */
+.message-content,
+.input-container,
+.info-card,
+.context-card,
+.omega-panel,
+.predictive-tile,
+.spatial-panel,
+.action-bubble,
+.spatial-popup,
+.notification-panel,
+.brand-command-bar,
+.context-lens,
+.vehicle-canvas-shell,
+.sidebar,
+.topbar {
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* ─── Message Entrance ──────────────────────────────────────────────────────── */
+.message-enter {
+    animation: msgSlideUp var(--spring-snappy) both;
+}
+
+/* ─── Streaming Glow ────────────────────────────────────────────────────────── */
+.streaming-response {
+    animation: streamGlow 480ms ease-out both;
+}
+
+/* ─── Notification Entrance ─────────────────────────────────────────────────── */
+.notification-enter {
+    animation: notifSlide var(--spring-snappy) both;
+}
+
+/* ─── View Transition ───────────────────────────────────────────────────────── */
+.view-enter {
+    animation: viewReveal var(--spring-smooth) both;
+}
+
+/* ─── Card Stagger ──────────────────────────────────────────────────────────── */
+.card-enter {
+    animation: cardRise var(--spring-snappy) both;
+}
+
+/* ─── Telemetry Canvas Overlay ──────────────────────────────────────────────── */
+.vehicle-canvas-shell::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.06), transparent),
+        repeating-linear-gradient(180deg, rgba(255,255,255,0.022) 0 1px, transparent 1px 6px);
+    mix-blend-mode: screen;
+    animation: telemetrySweep 5.2s linear infinite;
+    will-change: transform;
+}
+
+.vehicle-canvas-shell canvas,
+.vehicle-canvas-shell .telemetry-overlay {
+    position: relative;
+    z-index: 2;
+}
+
+/* ─── Primary Context Card Pulse ────────────────────────────────────────────── */
+.context-card.primary {
+    animation: cockpitPulse 3.8s ease-in-out infinite;
+}
+
+/* ─── Soul Breath — reduced intensity, GPU-only ─────────────────────────────── */
+.soul-card,
+.dna-card,
+.realworld-card,
+.autonomy-card {
+    animation: soulBreath var(--singularity-breath, 3.2s) ease-in-out infinite;
+    will-change: border-color;
+}
+
+/* ─── Omega Panel Sweep ─────────────────────────────────────────────────────── */
+.omega-panel::before {
+    animation: telemetrySweep 7s linear infinite;
+    will-change: transform;
+}
+
+/* ─── Keyframes ─────────────────────────────────────────────────────────────── */
+@keyframes msgSlideUp {
+    from { opacity: 0; transform: translate3d(0, 14px, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes streamGlow {
+    from { box-shadow: 0 0 0 rgba(0, 212, 255, 0); }
+    50%  { box-shadow: 0 0 28px rgba(0, 212, 255, 0.14); }
+    to   { box-shadow: 0 0 0 rgba(0, 212, 255, 0); }
+}
+
+@keyframes notifSlide {
+    from { opacity: 0; transform: translate3d(16px, 0, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes viewReveal {
+    from { opacity: 0; transform: translate3d(0, 10px, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes cardRise {
+    from { opacity: 0; transform: translate3d(0, 12px, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes telemetrySweep {
+    from { transform: translate3d(-30%, 0, 0); opacity: 0.4; }
+    50%  { opacity: 0.85; }
+    to   { transform: translate3d(30%, 0, 0); opacity: 0.4; }
+}
+
+@keyframes cockpitPulse {
+    0%, 100% { border-color: rgba(0, 212, 255, 0.16); }
+    50%       { border-color: rgba(0, 212, 255, 0.38); }
+}
+
+@keyframes soulBreath {
+    0%, 100% { border-color: rgba(255,255,255,0.12); }
+    50%       { border-color: color-mix(in srgb, var(--omega-accent) 36%, rgba(255,255,255,0.12)); }
+}
+
+@keyframes thoughtIn {
+    from { opacity: 0; transform: translate3d(0, 6px, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes orbitPulse {
+    0%, 100% { opacity: 0.22; transform: translate(-50%, -50%) scale(0.96); }
+    50%       { opacity: 0.88; transform: translate(-50%, -50%) scale(1.04); }
+}
+
+@keyframes cockpitWave {
+    0%, 100% { transform: scaleY(0.6); opacity: 0.45; }
+    50%       { transform: scaleY(1.2); opacity: 1; }
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* ─── Reduced Motion ────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
+        scroll-behavior: auto !important;
+    }
+    .os-ambient-field,
+    .floating-action-bubbles {
+        display: none;
+    }
+}

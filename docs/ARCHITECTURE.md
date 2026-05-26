@@ -1,60 +1,29 @@
-# JeevanBandh AI Architecture
+# FuelInjector.com Architecture
 
-## Runtime Surfaces
+## Runtime
 
-- `index.html`: main G1-AI monitoring cockpit with telemetry, emergency workflow, chatbot, alerts, and shared patient state.
-- `doctor/`: G1-Doctor portal for patient management, clinical updates, prescriptions, notes, and emergency follow-up.
-- `patient/`: patient-facing portal for personal health status, emergency contacts, medicines, and alerts.
-- `electron/`: desktop wrapper for native Windows distribution. This is preserved but excluded from web hosting.
+- `index.html`: AI-first automotive cockpit with chat, smart garage views, telemetry context, and Three.js visualization.
+- `core/memory-system.js`: local-first vehicle memory graph for garage, telemetry, maintenance, ECU reports, faults, recommendations, and conversations.
+- `core/ai-engine.js`: conversational automotive reasoning layer for diagnostics, fuel economy, tuning, maintenance, and marketplace workflows.
+- `core/telemetry-intelligence.js`: vehicle telemetry scoring, anomaly detection, and trend reporting.
+- `core/fault-cognition.js`: fault severity classification and service guidance.
+- `core/agentic-cognition.js`: autonomous loop that proactively evaluates telemetry, records cognition events, updates predictive metrics, and notifies when risk rises.
+- `core/vehicle-visualization.js`: Three.js digital twin with thermal, fuel-flow, suspension, wheel, exhaust, and telemetry-reactive lighting.
+- `core/cloud-sync.js`: Firebase-backed cross-device garage memory synchronization.
+- `ui/*.css`: cinematic dark automotive UI and motion system.
 
-## Shared Data Contract
+## Phase-X Systems
 
-The ecosystem keeps the existing `localStorage` synchronization keys:
+- Predictive diagnostics: failure probability, stress index, mechanical confidence, ECU stability, thermal load, drive aggression, injector risk, brake wear, transmission stress, and battery degradation.
+- AI thought stream: staged cognition output for telemetry analysis and autonomous agent decisions.
+- Multimodal intake: diagnostic media is attached to vehicle memory and summarized for later reasoning.
+- Garage network: community build patterns, common issues, and best-performing tuning configurations.
+- Racing mode: acceleration, braking, traction events, cornering, and performance efficiency.
 
-- `g1_patients`
-- `g1_last_update`
-- `jbh_alerts`
+## Cloud
 
-`firebase-cloud-sync.js` bridges those keys to Firestore collections so existing dashboards keep working while cloud synchronization adds cross-device updates.
+Firebase Hosting serves `dist/`. Firestore stores cloud garage state under FuelInjector-oriented collections.
 
-## Firebase Collections
+## Deployment
 
-- `patients`
-- `doctor-notes`
-- `telemetry`
-- `alerts`
-- `monitoring-history`
-- `medicine-schedules`
-- `communication-logs`
-- `device-status`
-- `chatbot-memory`
-- `contact-information`
-
-## Deployment Flow
-
-```text
-Developer push
-  -> GitHub Actions
-  -> npm ci
-  -> npm run verify
-  -> npm run build:web
-  -> dist/
-  -> Firebase Hosting live channel
-  -> https://jeevanband-ai.web.app
-```
-
-GitHub Pages is also configured as a fallback deployment target from the same `dist/` artifact.
-
-## PWA Flow
-
-```text
-HTTPS page load
-  -> cloud-pwa.js registers service-worker.js
-  -> manifest.json exposes icons, shortcuts, standalone mode
-  -> browser beforeinstallprompt is captured
-  -> install button opens native prompt or install help
-```
-
-## Production Notes
-
-This project is configured as a demo/MVP healthcare platform. Firestore rules intentionally allow named demo collections for hackathon-style sharing. Before real patient data is used, add Firebase Auth, role-based rules, audit logging, and field-level validation.
+`npm run build` validates the app and copies the production runtime into `dist/`.

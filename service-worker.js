@@ -1,31 +1,37 @@
-const CACHE_NAME = "jeevanbandh-ai-v4";
+const CACHE_NAME = "fuelinjector-ai-v5";
 const APP_SHELL = [
     "./",
     "./index.html",
-    "./style.css",
-    "./pwa.css",
-    "./patients.js",
-    "./engine.js",
-    "./script.js",
-    "./healthcare-alerts.css",
-    "./healthcare-alerts.js",
-    "./healthcare-chatbot.css",
-    "./healthcare-chatbot.js",
-    "./auth-system.css",
-    "./auth-system.js",
-    "./firebase-config.js",
-    "./firebase-cloud-sync.js",
-    "./cloud-pwa.js",
     "./manifest.json",
+    "./service-worker.js",
+    "./favicon.png",
+    "./ui/main.css",
+    "./ui/animations.css",
+    "./ui/chat.css",
+    "./ui/contextual-os.css",
+    "./core/config.js",
+    "./core/memory-system.js",
+    "./core/telemetry-intelligence.js",
+    "./core/fault-cognition.js",
+    "./core/agentic-cognition.js",
+    "./core/automotive-search.js",
+    "./core/ai-engine.js",
+    "./core/ui-controller.js",
+    "./core/notification-system.js",
+    "./core/voice-engine.js",
+    "./core/vehicle-visualization.js",
+    "./core/omega-ecosystem.js",
+    "./core/singularity-consciousness.js",
+    "./core/visual-system.js",
+    "./core/production-data.js",
+    "./core/document-system.js",
+    "./core/connectivity-system.js",
+    "./core/interface-orchestrator.js",
+    "./core/init.js",
+    "./core/cloud-sync.js",
     "./assets/icons/icon-192.png",
     "./assets/icons/icon-512.png",
-    "./assets/splash/splash-1280x720.svg",
-    "./doctor/index.html",
-    "./doctor/style.css",
-    "./doctor/script.js",
-    "./patient/index.html",
-    "./patient/style.css",
-    "./patient/script.js"
+    "./assets/splash/splash-1280x720.svg"
 ];
 
 self.addEventListener("install", event => {
@@ -52,11 +58,7 @@ self.addEventListener("fetch", event => {
                 const copy = response.clone();
                 caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
                 return response;
-            }).catch(() => {
-                if (cached) return cached;
-                if (request.mode === "navigate") return caches.match("./index.html");
-                return caches.match("./index.html");
-            });
+            }).catch(() => cached || caches.match("./index.html"));
             return cached || network;
         })
     );

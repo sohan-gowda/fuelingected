@@ -6,20 +6,6 @@ const outDir = path.join(root, "dist");
 
 const files = [
     "index.html",
-    "style.css",
-    "patients.js",
-    "engine.js",
-    "script.js",
-    "healthcare-alerts.css",
-    "healthcare-alerts.js",
-    "healthcare-chatbot.css",
-    "healthcare-chatbot.js",
-    "auth-system.css",
-    "auth-system.js",
-    "firebase-config.js",
-    "firebase-cloud-sync.js",
-    "cloud-pwa.js",
-    "pwa.css",
     "manifest.json",
     "service-worker.js",
     "favicon.png",
@@ -28,8 +14,8 @@ const files = [
 
 const directories = [
     "assets",
-    "doctor",
-    "patient"
+    "core",
+    "ui"
 ];
 
 function cleanOutput() {
@@ -70,7 +56,7 @@ function copyDirectory(relativePath) {
 
 function writeBuildStamp() {
     const stamp = {
-        app: "JeevanBandh AI",
+        app: "FuelInjector.com",
         buildTarget: "firebase-hosting-and-github-pages-pwa",
         builtAt: new Date().toISOString()
     };
@@ -83,4 +69,4 @@ files.forEach(copyFile);
 directories.forEach(copyDirectory);
 writeBuildStamp();
 
-console.log(`JeevanBandh AI web bundle created at ${path.relative(root, outDir)}`);
+console.log(`FuelInjector.com web bundle created at ${path.relative(root, outDir)}`);

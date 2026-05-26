@@ -8,7 +8,7 @@ Add-Type -AssemblyName System.Web
 $listener = [System.Net.HttpListener]::new()
 $listener.Prefixes.Add("http://localhost:$Port/")
 $listener.Start()
-Write-Host "JeevanBandh AI local server running at http://localhost:$Port/index.html"
+Write-Host "FuelInjector.com local server running at http://localhost:$Port/index.html"
 
 $types = @{
     ".html" = "text/html; charset=utf-8"

@@ -14,7 +14,7 @@ function createSplashWindow() {
         resizable: false,
         show: true,
         center: true,
-        backgroundColor: "#07121c",
+        backgroundColor: "#050505",
         icon: iconPath(),
         webPreferences: {
             preload: path.join(__dirname, "preload.js"),
@@ -33,8 +33,8 @@ function createMainWindow() {
         minWidth: 1120,
         minHeight: 720,
         show: false,
-        title: "JeevanBandh AI",
-        backgroundColor: "#07121c",
+        title: "FuelInjector.com",
+        backgroundColor: "#050505",
         icon: iconPath(),
         autoHideMenuBar: true,
         webPreferences: {
@@ -74,7 +74,7 @@ function iconPath() {
 function configureAppMenu() {
     const template = [
         {
-            label: "JeevanBandh AI",
+            label: "FuelInjector.com",
             submenu: [
                 { label: "Reload", role: "reload" },
                 { label: "Toggle Full Screen", role: "togglefullscreen" },
@@ -83,11 +83,9 @@ function configureAppMenu() {
             ]
         },
         {
-            label: "Portals",
+            label: "Workspace",
             submenu: [
-                { label: "AI Command Center", click: () => mainWindow?.loadFile(path.join(app.getAppPath(), "index.html")) },
-                { label: "Doctor Portal", click: () => mainWindow?.loadFile(path.join(app.getAppPath(), "doctor", "index.html")) },
-                { label: "Patient Portal", click: () => mainWindow?.loadFile(path.join(app.getAppPath(), "patient", "index.html")) }
+                { label: "AI Automotive OS", click: () => mainWindow?.loadFile(path.join(app.getAppPath(), "index.html")) }
             ]
         }
     ];
@@ -111,7 +109,7 @@ app.on("activate", () => {
     }
 });
 
-ipcMain.handle("jbh:get-runtime", () => ({
+ipcMain.handle("fuelinjector:get-runtime", () => ({
     desktop: true,
     platform: process.platform,
     version: app.getVersion(),

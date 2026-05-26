@@ -6,22 +6,34 @@ const required = [
     "index.html",
     "manifest.json",
     "service-worker.js",
-    "firebase-config.js",
-    "firebase-cloud-sync.js",
-    "cloud-pwa.js",
+    "storage.rules",
+    "core/config.js",
+    "core/memory-system.js",
+    "core/telemetry-intelligence.js",
+    "core/fault-cognition.js",
+    "core/agentic-cognition.js",
+    "core/automotive-search.js",
+    "core/ai-engine.js",
+    "core/ui-controller.js",
+    "core/vehicle-visualization.js",
+    "core/omega-ecosystem.js",
+    "core/singularity-consciousness.js",
+    "core/visual-system.js",
+    "core/production-data.js",
+    "core/document-system.js",
+    "core/connectivity-system.js",
+    "core/interface-orchestrator.js",
     "electron/main.js",
     "electron/preload.js",
     "electron/splash.html",
     "build/icon.ico",
     "assets/icons/icon-192.png",
-    "assets/icons/icon-512.png",
-    "doctor/index.html",
-    "patient/index.html"
+    "assets/icons/icon-512.png"
 ];
 
 const missing = required.filter(file => !fs.existsSync(path.join(root, file)));
 if (missing.length) {
-    console.error("Missing required production files:");
+    console.error("Missing required FuelInjector.com production files:");
     missing.forEach(file => console.error(`- ${file}`));
     process.exit(1);
 }
@@ -32,7 +44,7 @@ if (!packageJson.build || !packageJson.build.nsis) {
     process.exit(1);
 }
 
-const htmlTargets = ["index.html", "doctor/index.html", "patient/index.html"];
+const htmlTargets = ["index.html"];
 const assetPattern = /(?:src|href)="([^"]+)"/g;
 const externalPattern = /^(https?:|mailto:|tel:|#|javascript:)/i;
 
@@ -66,4 +78,4 @@ if (firebaseJson.hosting?.public !== "dist") {
     process.exit(1);
 }
 
-console.log("JeevanBandh AI production build configuration is ready.");
+console.log("FuelInjector.com production build configuration is ready.");

@@ -1,66 +1,8 @@
-# JeevanBandh AI
+# FuelInjector.com
 
-AI Preventive Healthcare Monitoring System
+FuelInjector.com is a Firebase-connected AI automotive operating system for diagnostics, telemetry intelligence, tuning recommendations, smart garage memory, and vehicle marketplace workflows.
 
-JeevanBandh AI is a Firebase-connected healthcare MVP with a live monitoring cockpit, doctor portal, patient portal, chatbot support, clinical alerts, emergency workflows, telemetry updates, and installable PWA support.
-
-## Live Demo
-
-Primary Firebase Hosting URL:
-
-```text
-https://jeevanband-ai.web.app
-```
-
-GitHub Pages URL:
-
-```text
-https://sohan-gowda.github.io/JeevanBandh-AI/
-```
-
-Portals:
-
-```text
-https://jeevanband-ai.web.app/doctor/
-https://jeevanband-ai.web.app/patient/
-https://sohan-gowda.github.io/JeevanBandh-AI/doctor/
-https://sohan-gowda.github.io/JeevanBandh-AI/patient/
-```
-
-## Features
-
-- G1-AI real-time monitoring dashboard
-- G1-Doctor clinical management portal
-- Patient self-service portal
-- Firebase Firestore synchronization
-- Emergency alerts and escalation workflow
-- Healthcare chatbot with patient context
-- Telemetry and vitals visualization
-- Installable mobile and desktop PWA
-- Offline app shell through service worker caching
-- Windows desktop package support through Electron
-
-## Architecture
-
-```text
-index.html
-  -> patients.js / engine.js / script.js
-  -> healthcare-alerts.js
-  -> healthcare-chatbot.js
-  -> firebase-cloud-sync.js
-  -> cloud-pwa.js
-
-doctor/
-  -> doctor dashboard and patient updates
-
-patient/
-  -> patient dashboard and emergency contact workflow
-
-Firebase
-  -> patients, telemetry, alerts, doctor notes, chatbot memory, communication logs
-```
-
-More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+Phase-X evolves it into an AI-native automotive operating system with autonomous vehicle cognition, predictive failure modeling, a live digital twin, multimodal diagnostic intake, garage network intelligence, market intelligence, and racing mode.
 
 ## Local Development
 
@@ -81,45 +23,29 @@ http://localhost:5500/index.html
 npm run build
 ```
 
-This validates required files and creates the deployable PWA bundle in `dist/`.
+The build validates the FuelInjector runtime and creates the deployable PWA bundle in `dist/`.
 
-## Firebase Deployment
+## Product Surface
+
+- Conversational automotive AI copilot
+- Vehicle memory for cars, bikes, engines, mods, mileage, and service history
+- Real-time telemetry intelligence for RPM, temperature, fuel efficiency, voltage, oil pressure, boost, braking, vibration, and throttle response
+- Three.js cinematic vehicle visualization
+- Autonomous AI cognition loop with proactive insights
+- Predictive diagnostics for failure probability, stress index, mechanical confidence, ECU stability, thermal load, and drive aggression
+- Digital twin overlays for engine thermal state, fuel-flow behavior, suspension motion, and telemetry-reactive lighting
+- Multimodal intake for dashboard scans, engine bay photos, sound clips, invoices, and telemetry files
+- Garage network, social build intelligence, and racing performance mode
+- Smart garage views for diagnostics, maintenance, ECU reports, tuning, fuel analytics, and marketplace intelligence
+- Firebase-ready cloud garage synchronization
+- Installable PWA and Electron desktop app
+
+## Deployment
 
 ```powershell
 firebase login
-firebase use jeevanband-ai
 firebase deploy --only hosting,firestore:rules,firestore:indexes
 ```
-
-Full beginner-friendly commands: [docs/DEPLOYMENT_COMMANDS.md](docs/DEPLOYMENT_COMMANDS.md)
-
-## GitHub Actions
-
-`.github/workflows/deploy.yml` validates the project, builds `dist/`, deploys Firebase Hosting when `FIREBASE_SERVICE_ACCOUNT_JEEVANBAND_AI` is configured, and publishes a GitHub Pages fallback artifact.
-
-## Firebase Configuration
-
-Update [firebase-config.js](firebase-config.js) with the Firebase web app values from Firebase Console.
-
-The current project id is:
-
-```text
-jeevanband-ai
-```
-
-Firestore collections are defined in `firebase-config.js` and protected by `firestore.rules` for MVP/demo sharing. Add Firebase Auth and role-based rules before using real patient data.
-
-## PWA Installation
-
-The PWA uses:
-
-- [manifest.json](manifest.json)
-- [service-worker.js](service-worker.js)
-- [cloud-pwa.js](cloud-pwa.js)
-- `assets/icons/icon-192.png`
-- `assets/icons/icon-512.png`
-
-On HTTPS hosting, Chrome and Edge can install the app on desktop. Android Chrome can install it to the home screen. iOS users can use Safari's Add to Home Screen flow.
 
 ## Desktop Build
 
@@ -127,14 +53,4 @@ On HTTPS hosting, Chrome and Edge can install the app on desktop. Android Chrome
 npm run dist:win
 ```
 
-Electron output is generated in `release/` and is intentionally excluded from Firebase Hosting.
-
-## Deployment Checklist
-
-- `npm run build` passes.
-- `firebase-config.js` contains real Firebase web app values.
-- Firestore rules and indexes are deployed.
-- `https://jeevanband-ai.web.app` opens on desktop and mobile.
-- `/doctor/` and `/patient/` load from shared hosting.
-- PWA install prompt appears on HTTPS.
-- Patient creation, doctor updates, alerts, and telemetry synchronize across devices.
+Electron output is generated in `release/`.

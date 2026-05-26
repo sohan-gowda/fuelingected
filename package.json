@@ -1,11 +1,11 @@
 {
-    "name": "jeevanbandh-ai",
+    "name": "fuelinjector-ai",
     "version": "1.0.0",
-    "description": "Firebase-connected installable healthcare monitoring desktop app and PWA.",
+    "description": "Firebase-connected AI automotive operating system for diagnostics, telemetry, tuning, and smart garage workflows.",
     "private": true,
     "main": "electron/main.js",
     "author": {
-        "name": "JeevanBandh AI"
+        "name": "FuelInjector.com"
     },
     "scripts": {
         "local": "powershell -ExecutionPolicy Bypass -File scripts/local-server.ps1 -Port 5500",
@@ -23,35 +23,21 @@
         "deploy:firestore": "firebase deploy --only firestore:rules,firestore:indexes"
     },
     "build": {
-        "appId": "com.jeevanbandh.ai",
-        "productName": "JeevanBandh AI",
-        "copyright": "Copyright © 2026 JeevanBandh AI",
+        "appId": "com.fuelinjector.ai",
+        "productName": "FuelInjector.com",
+        "copyright": "Copyright (c) 2026 FuelInjector.com",
         "directories": {
             "output": "release",
             "buildResources": "build"
         },
         "files": [
             "index.html",
-            "style.css",
-            "patients.js",
-            "engine.js",
-            "script.js",
-            "healthcare-alerts.css",
-            "healthcare-alerts.js",
-            "healthcare-chatbot.css",
-            "healthcare-chatbot.js",
-            "auth-system.css",
-            "auth-system.js",
-            "firebase-config.js",
-            "firebase-cloud-sync.js",
-            "cloud-pwa.js",
-            "pwa.css",
             "manifest.json",
             "service-worker.js",
             "favicon.png",
             "assets/**/*",
-            "doctor/**/*",
-            "patient/**/*",
+            "core/**/*",
+            "ui/**/*",
             "electron/**/*",
             "build/icon.ico"
         ],
@@ -68,8 +54,8 @@
                 }
             ],
             "icon": "build/icon.ico",
-            "artifactName": "JeevanBandh-AI-Setup-${version}.${ext}",
-            "publisherName": "JeevanBandh AI"
+            "artifactName": "FuelInjector-AI-Setup-${version}.${ext}",
+            "publisherName": "FuelInjector.com"
         },
         "nsis": {
             "oneClick": false,
@@ -78,7 +64,7 @@
             "allowToChangeInstallationDirectory": true,
             "createDesktopShortcut": true,
             "createStartMenuShortcut": true,
-            "shortcutName": "JeevanBandh AI",
+            "shortcutName": "FuelInjector.com",
             "runAfterFinish": true,
             "deleteAppDataOnUninstall": false,
             "include": "build/installer.nsh",

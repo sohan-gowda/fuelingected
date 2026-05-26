@@ -3,9 +3,9 @@
 !macroend
 
 !macro customInstall
-  DetailPrint "Installing JeevanBandh AI healthcare monitoring platform..."
+  DetailPrint "Installing FuelInjector.com AI automotive operating system..."
 !macroend
 
 !macro customUnInstall
-  DetailPrint "Removing JeevanBandh AI..."
+  DetailPrint "Removing FuelInjector.com..."
 !macroend
